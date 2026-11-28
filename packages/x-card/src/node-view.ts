@@ -228,9 +228,15 @@ export const NodeView = defineComponent({
       if (props.depth > MAX_RENDER_DEPTH) return null;
       if (node.state !== 'resolved') return null;
       const components = box?.value.components ?? {};
-      const raw_ = Object.prototype.hasOwnProperty.call(components, node.type)
-        ? components[node.type]
-        : undefined;
+      const client = box?.value.clientComponents;
+      // a client catalog component uses its own view; it never borrows a basic component of the same name
+      const own =
+        node.impl && client?.has(node.impl)
+          ? client.get(node.impl)
+          : Object.prototype.hasOwnProperty.call(components, node.type)
+          ? components[node.type]
+          : undefined;
+      const raw_ = own ?? box?.value.fallback;
       if (!raw_) {
         if (process.env.NODE_ENV === 'development') {
           console.warn(

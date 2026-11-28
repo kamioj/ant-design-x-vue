@@ -18,6 +18,7 @@ import {
   A2uiImage,
   A2uiList,
   A2uiModal,
+  A2uiPlaceholder,
   A2uiRow,
   A2uiTabs,
   A2uiText,
@@ -33,6 +34,9 @@ import {
 } from './inputs';
 
 export { safeUrl } from './shared';
+
+/** For `XCard.Box`'s `fallbackComponent`: shows a component no Vue component was given for. */
+export const placeholderComponent = A2uiPlaceholder;
 
 export const basicComponents = {
   Text: A2uiText,

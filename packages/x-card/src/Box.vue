@@ -9,6 +9,7 @@ import {
 } from 'vue';
 import { createBoxState } from './box-state';
 import type { HostCatalog } from './catalogs';
+import { isClientCatalog, type ClientCatalog } from './client-catalog';
 import type { CatalogFetchOptions } from './catalog';
 import { boxContextKey } from './context';
 import type {
@@ -27,7 +28,9 @@ const props = defineProps<{
   onAction?: (payload: ActionPayload) => void;
   onAgentFunction?: AgentFunctionHandler;
   onMessage?: (message: RendererMessage) => void;
-  catalogs?: HostCatalog[];
+  catalogs?: (HostCatalog | ClientCatalog)[];
+  /** Renders a component no Vue component was given for (e.g. a placeholder); otherwise it is skipped. */
+  fallbackComponent?: Component;
   disabled?: boolean;
   markdown?: MarkdownRenderer;
   catalogOptions?: CatalogFetchOptions;
@@ -72,14 +75,21 @@ function sync(commands: XCardCommand[] | undefined) {
 
 watch(() => props.commands, sync, { immediate: true, deep: false });
 // catalogs are compared by content, so an inline array does not restart the cards
-const catalogKey = (list: HostCatalog[] | undefined) =>
+const catalogKey = (list: (HostCatalog | ClientCatalog)[] | undefined) =>
   (list ?? [])
-    .map((entry) =>
-      typeof (entry as { id?: unknown }).id === 'string' &&
-      'components' in entry
+    .map((entry) => {
+      if (isClientCatalog(entry)) {
+        return JSON.stringify([
+          entry.definition,
+          Object.keys(entry.components ?? {}),
+          Object.keys(entry.functions ?? {}),
+        ]);
+      }
+      return typeof (entry as { id?: unknown }).id === 'string' &&
+        'components' in entry
         ? `catalog:${(entry as { id: string }).id}`
-        : JSON.stringify(entry),
-    )
+        : JSON.stringify(entry);
+    })
     .join('|');
 
 watch(
@@ -98,10 +108,25 @@ provide(
   computed(() => ({
     state,
     components: rawComponents.value,
+    clientComponents: state.clientComponents.value,
+    fallback: props.fallbackComponent
+      ? markRaw(props.fallbackComponent)
+      : undefined,
     disabled: !!props.disabled,
     markdown: props.markdown,
   })),
 );
+
+defineExpose({
+  /** Whether one of this Box's surfaces has the id. */
+  hasSurface: (surfaceId: string) => !!state.getSurface(surfaceId),
+  /**
+   * Runs an agent's `callRendererFunction` against this Box's surfaces and
+   * catalogs; resolves with the `rendererFunctionResponse` messages.
+   */
+  callRendererFunction: (message: Record<string, unknown>) =>
+    state.callRendererFunction(message),
+});
 </script>
 
 <template>

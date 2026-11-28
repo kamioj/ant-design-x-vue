@@ -7,9 +7,10 @@
 import {
   MessageProcessor,
   type CatalogApi,
+  type ComponentApi,
   type SurfaceModel,
 } from '@a2ui/web_core';
-import { shallowRef, triggerRef, type ShallowRef } from 'vue';
+import { shallowRef, triggerRef, type Component, type ShallowRef } from 'vue';
 import {
   createBasicCatalogs,
   createLooseCatalog,
@@ -19,6 +20,11 @@ import {
   type HostCatalog,
   type ProtocolVersionName,
 } from './catalogs';
+import {
+  buildClientCatalog,
+  isClientCatalog,
+  type ClientCatalog,
+} from './client-catalog';
 import type {
   ActionPayload,
   AgentFunctionHandler,
@@ -27,7 +33,7 @@ import type {
 
 export interface BoxStateOptions {
   componentNames: () => string[];
-  catalogs: () => HostCatalog[] | undefined;
+  catalogs: () => (HostCatalog | ClientCatalog)[] | undefined;
   onAction: () => ((payload: ActionPayload) => void) | undefined;
   onAgentFunction: () => AgentFunctionHandler | undefined;
   onMessage: () => ((message: RendererMessage) => void) | undefined;
@@ -61,6 +67,17 @@ export function commandSurfaceId(cmd: Plain): string | undefined {
 export interface BoxState {
   /** bumps whenever a surface is created or deleted */
   readonly surfaces: ShallowRef<number>;
+  /** Vue components of the client catalogs, by component API */
+  readonly clientComponents: ShallowRef<
+    Map<ComponentApi, Component | undefined>
+  >;
+  /**
+   * Runs an agent's `callRendererFunction` message and resolves with the
+   * `rendererFunctionResponse` messages, without sending them anywhere.
+   */
+  callRendererFunction(
+    message: Record<string, unknown>,
+  ): Promise<RendererMessage[]>;
   getSurface(id: string): SurfaceModel | undefined;
   process(commands: Plain[]): void;
   reset(): void;
@@ -78,6 +95,9 @@ export interface BoxState {
 
 export function createBoxState(options: BoxStateOptions): BoxState {
   const surfaces = shallowRef(0);
+  const clientComponents = shallowRef(
+    new Map<ComponentApi, Component | undefined>(),
+  );
   let processor: MessageProcessor;
   let subscriptions: { unsubscribe(): void }[] = [];
   const extraContext = new Map<string, Record<string, unknown>>();
@@ -165,14 +185,21 @@ export function createBoxState(options: BoxStateOptions): BoxState {
   }
 
   function create() {
+    const views = new Map<ComponentApi, Component | undefined>();
     const host = (options.catalogs() ?? []).flatMap((entry) => {
       try {
+        if (isClientCatalog(entry)) {
+          const built = buildClientCatalog(entry);
+          built.components.forEach((view, api) => views.set(api, view));
+          return [built.catalog];
+        }
         return [toCatalog(entry)];
       } catch (error) {
         console.error('[x-card] invalid catalog', error);
         return [];
       }
     });
+    clientComponents.value = views;
     const known = new Set(host.map((catalog) => catalog.id));
     const catalogs: CatalogApi[] = [
       ...host,
@@ -277,8 +304,15 @@ export function createBoxState(options: BoxStateOptions): BoxState {
 
   create();
 
+  async function callRendererFunction(message: Record<string, unknown>) {
+    const responses = await processor.processMessagesAsync(message as never);
+    return responses as unknown as RendererMessage[];
+  }
+
   return {
     surfaces,
+    clientComponents,
+    callRendererFunction,
     getSurface: (id) => processor.getSurface(id) as SurfaceModel | undefined,
     process(commands) {
       for (const cmd of commands) processOne(cmd);

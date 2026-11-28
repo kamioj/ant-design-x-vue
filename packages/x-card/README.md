@@ -42,3 +42,30 @@ const onAgentFunction: AgentFunctionHandler = (surfaceId, callFunction, function
 
 Surfaces naming a catalog id x-card has no definition for get a permissive catalog built from `components`, as in 2.x.
 `registerCatalog` / `loadCatalog` are still exported; the Box no longer fetches catalogs.
+
+## Client catalogs (inline catalogs) and agent calls to renderer functions
+
+A host app can bring its own catalog: the catalog_definition document, the Vue components and the function
+implementations, registered together.
+
+```ts
+import { defineClientCatalog, getRendererCapabilities } from '@ant-design-x-vue/x-card';
+
+const shop = defineClientCatalog({
+  definition: shopCatalogDefinition, // A2UI 1.0 catalog_definition, with its catalogId
+  components: { ProductCard },
+  functions: { addToCart: (args, { dataContext }) => cart.add(args.sku) },
+});
+
+// send with each request; inline definitions only when the agent accepts them (acceptsInlineCatalogs)
+const capabilities = getRendererCapabilities([agentFunctionCatalog, shop], { inlineCatalogs: true });
+```
+
+Pass it in `XCard.Box`'s `catalogs`. Cards may use its components (`"@catalogId"`, or as the surface catalog) and
+its functions (`catalogId` in the call). A component of a client catalog uses its own Vue component and never a
+basic component of the same name; `fallbackComponent` (e.g. `placeholderComponent` from `/basic`) renders the ones
+without a Vue component.
+
+An agent's `callRendererFunction` runs with the Box's exposed `callRendererFunction(message)`, which resolves with the
+`rendererFunctionResponse` messages for the host to send back. Messages in `commands` that call renderer functions are
+answered through `onMessage`.

@@ -1,7 +1,10 @@
 import Box from './Box.vue';
 import Card from './Card';
 
-export { getRendererCapabilities } from './capabilities';
+export {
+  getRendererCapabilities,
+  type RendererCapabilitiesOptions,
+} from './capabilities';
 export {
   clearCatalogCache,
   createCatalogRegistry,
@@ -22,7 +25,15 @@ export {
   type HostCatalog,
   type ProtocolVersionName,
 } from './catalogs';
+export {
+  defineClientCatalog,
+  isClientCatalog,
+  type ClientCatalog,
+  type ClientFunction,
+  type ClientFunctionContext,
+} from './client-catalog';
 export type { ChildRef, NodeContextValue } from './context';
+export { runRendererFunction } from './renderer-functions';
 export type {
   ActionEnvelope,
   ActionPayload,

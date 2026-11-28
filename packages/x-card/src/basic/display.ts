@@ -339,3 +339,51 @@ export const A2uiModal = defineComponent({
       ]);
   },
 });
+
+/**
+ * Stands in for a component no Vue component was given for (`XCard.Box`'s
+ * `fallbackComponent`): shows the component name and its resolved props, and
+ * renders its children. Useful while trying out a client catalog.
+ */
+export const A2uiPlaceholder = defineComponent({
+  name: 'A2uiPlaceholder',
+  inheritAttrs: false,
+  setup(_props, { attrs, slots }) {
+    const ctx = useXCardNode();
+    return () => {
+      const shown: Record<string, unknown> = {};
+      for (const [key, value] of Object.entries(attrs)) {
+        if (typeof value === 'function' || /^on[A-Z]/.test(key)) continue;
+        shown[key] = value;
+      }
+      return h(
+        'div',
+        {
+          style: {
+            padding: '8px',
+            border: '1px dashed var(--x-card-border-color, #d9d9d9)',
+            borderRadius: '6px',
+            fontSize: '12px',
+            minWidth: 0,
+          },
+        },
+        [
+          h('div', { style: { fontWeight: 600 } }, ctx?.node.type ?? '组件'),
+          h(
+            'pre',
+            {
+              style: {
+                margin: '4px 0 0',
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-all',
+                color: muted,
+              },
+            },
+            JSON.stringify(shown, null, 2),
+          ),
+          slots.default?.(),
+        ],
+      );
+    };
+  },
+});
