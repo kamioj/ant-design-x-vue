@@ -13,18 +13,24 @@
  *   catalog definition documents), e.g. a catalog of agent functions.
  */
 import { Catalog, type CatalogApi, type ComponentApi } from '@a2ui/web_core';
-import * as basicV1 from '@a2ui/web_core/catalogs/basic/v1';
-import * as basicV08 from '@a2ui/web_core/v0_8/basic_catalog';
-import * as schemaV09 from '@a2ui/web_core/v0_9';
-import * as basicV09 from '@a2ui/web_core/v0_9/basic_catalog';
-import * as schemaV1 from '@a2ui/web_core/v1_0';
+// The basic catalogs' schemas and functions come from web_core's own source
+// files (alias in vite.config.mts): its public entry points also re-export the
+// Lit implementation of the basic catalog, which bundlers fail to drop.
+import * as basicV1 from '@a2ui-web-core-src/catalogs/basic/v1/components/basic_components.js';
+import { BASIC_FUNCTIONS as V1_FUNCTIONS } from '@a2ui-web-core-src/catalogs/basic/v1/functions/basic_functions.js';
+import { BASIC_COMPONENTS as V08_COMPONENTS } from '@a2ui-web-core-src/v0_8/basic_catalog/components/basic_components.js';
+import * as basicV09 from '@a2ui-web-core-src/v0_9/basic_catalog/components/basic_components.js';
+import { BASIC_FUNCTIONS as V09_FUNCTIONS } from '@a2ui-web-core-src/v0_9/basic_catalog/functions/basic_functions.js';
+import * as schemaV09 from '@a2ui-web-core-src/v0_9/schema/common-types.js';
+import * as schemaV1 from '@a2ui-web-core-src/v1_0/schema/common-types.js';
 import { z } from 'zod';
 
 export const BASIC_CATALOG_V1_0_ID =
   'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json';
 export const BASIC_CATALOG_V0_9_ID =
   'https://a2ui.org/specification/v0_9/catalogs/basic/catalog.json';
-export const BASIC_CATALOG_V0_8_ID = basicV08.BASIC_CATALOG_ID;
+export const BASIC_CATALOG_V0_8_ID =
+  'https://a2ui.org/specification/v0_8/standard_catalog_definition.json';
 
 export type ProtocolVersionName = 'v0.8' | 'v0.9' | '1.0';
 
@@ -79,19 +85,9 @@ const V09_COMPONENTS: ComponentApi[] = [
 /** The basic catalogs of every protocol version web_core speaks. */
 export function createBasicCatalogs(): CatalogApi[] {
   return [
-    new Catalog(
-      BASIC_CATALOG_V1_0_ID,
-      '1.0',
-      V1_COMPONENTS,
-      basicV1.BASIC_FUNCTIONS,
-    ),
-    new Catalog(
-      BASIC_CATALOG_V0_9_ID,
-      'v0.9',
-      V09_COMPONENTS,
-      basicV09.BASIC_FUNCTIONS,
-    ),
-    new Catalog(BASIC_CATALOG_V0_8_ID, '0.8', basicV08.BASIC_COMPONENTS, []),
+    new Catalog(BASIC_CATALOG_V1_0_ID, '1.0', V1_COMPONENTS, V1_FUNCTIONS),
+    new Catalog(BASIC_CATALOG_V0_9_ID, 'v0.9', V09_COMPONENTS, V09_FUNCTIONS),
+    new Catalog(BASIC_CATALOG_V0_8_ID, '0.8', V08_COMPONENTS, []),
   ] as CatalogApi[];
 }
 
@@ -126,13 +122,20 @@ export function createLooseCatalog(
     catalogId,
     version === 'v0.8' ? '0.8' : version,
     apis,
-    version === '1.0' ? basicV1.BASIC_FUNCTIONS : basicV09.BASIC_FUNCTIONS,
+    version === '1.0' ? V1_FUNCTIONS : V09_FUNCTIONS,
   ) as CatalogApi;
 }
 
 /** Turns what the host passed into a web_core catalog; throws on an invalid document. */
 export function toCatalog(entry: HostCatalog): CatalogApi {
-  if (entry instanceof Catalog) return entry as CatalogApi;
+  // x-card bundles its own web_core, so a host's Catalog is recognised by shape
+  const maybe = entry as { id?: unknown; components?: unknown };
+  if (
+    entry instanceof Catalog ||
+    (typeof maybe.id === 'string' && maybe.components instanceof Map)
+  ) {
+    return entry as CatalogApi;
+  }
   const doc = entry as Record<string, any>;
   const id = String(doc.catalogId ?? doc.$id ?? '');
   if (!id) throw new Error('A catalog definition must have a catalogId');

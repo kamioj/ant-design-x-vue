@@ -12,7 +12,10 @@
     "jsxImportSource": "vue",
     "lib": ["ESNext", "DOM"],
     "types": ["node"],
-    "baseUrl": "."
+    "baseUrl": ".",
+    "paths": {
+      "@a2ui-web-core-src/*": ["node_modules/@a2ui/web_core/src/*"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "src/env.d.ts"],
   "exclude": ["node_modules", "dist", "**/__tests__/**"]

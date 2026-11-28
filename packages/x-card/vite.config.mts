@@ -5,7 +5,16 @@ import VueMacros from 'unplugin-vue-macros/vite';
 import dts from 'vite-plugin-dts';
 import { defineConfig } from 'vitest/config';
 
+// web_core's source files, for the modules its public entry points re-export
+// together with the Lit basic catalog (see src/catalogs.ts)
+const webCoreSrc = resolve(__dirname, 'node_modules/@a2ui/web_core/src');
+
 export default defineConfig({
+  resolve: {
+    alias: [
+      { find: /^@a2ui-web-core-src\/(.*)$/, replacement: `${webCoreSrc}/$1` },
+    ],
+  },
   test: {
     environment: 'happy-dom',
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
@@ -33,12 +42,12 @@ export default defineConfig({
       fileName: (format, entry) => `${entry}.${format === 'es' ? 'mjs' : 'js'}`,
     },
     rollupOptions: {
-      // web_core, zod and the UI libraries stay dependencies of the host app
+      // The parts of @a2ui/web_core x-card uses are bundled in: its entry points
+      // re-export the Lit basic catalog, which some bundlers (Rolldown) fail to
+      // drop. Vue and the UI libraries stay dependencies of the host app.
       external: (id) =>
         id === 'vue' ||
-        /^(@a2ui\/web_core|zod|ant-design-vue|@ant-design\/icons-vue)(\/|$)/.test(
-          id,
-        ),
+        /^(ant-design-vue|@ant-design\/icons-vue)(\/|$)/.test(id),
       output: {
         globals: {
           vue: 'Vue',

@@ -27,7 +27,13 @@ import {
   type Component,
   type PropType,
 } from 'vue';
-import { commonProps, field, rootAttrs, useDisabled } from './shared';
+import {
+  commonProps,
+  field,
+  rootAttrs,
+  useDisabled,
+  useTouched,
+} from './shared';
 
 type ChangeEvent = { target: { value?: unknown; checked?: boolean } };
 type Setter<T> = ((value: T) => void) | undefined;
@@ -90,6 +96,7 @@ export const A2uiTextField = defineComponent({
   },
   setup(props) {
     const disabled = useDisabled();
+    const { touched, touch } = useTouched();
     const local = ref(
       props.value === undefined || props.value === null
         ? ''
@@ -100,8 +107,9 @@ export const A2uiTextField = defineComponent({
       if (timer) clearTimeout(timer);
       timer = undefined;
       const next = local.value;
-      if (String(props.value ?? '') !== next)
-        (props.setValue as Setter<string>)?.(next);
+      if (String(props.value ?? '') === next) return;
+      touch();
+      (props.setValue as Setter<string>)?.(next);
     };
     watch(
       () => props.value,
@@ -122,7 +130,7 @@ export const A2uiTextField = defineComponent({
         value: local.value,
         placeholder: props.placeholder || undefined,
         disabled: disabled.value,
-        status: props.isValid === false ? 'error' : undefined,
+        status: touched.value && props.isValid === false ? 'error' : undefined,
         onChange,
         onBlur: commit,
         onPressEnter: commit,
@@ -135,7 +143,7 @@ export const A2uiTextField = defineComponent({
       else if (props.variant === 'number')
         control = h(Input as Component, { ...model, type: 'number' });
       else control = h(Input as Component, model);
-      return field(props, control);
+      return field(props, control, touched.value);
     };
   },
 });
@@ -150,6 +158,7 @@ export const A2uiCheckBox = defineComponent({
   },
   setup(props) {
     const disabled = useDisabled();
+    const { touched, touch } = useTouched();
     return () =>
       field(
         { ...props, label: undefined },
@@ -158,10 +167,14 @@ export const A2uiCheckBox = defineComponent({
           {
             checked: !!props.value,
             disabled: disabled.value,
-            onChange: (e: ChangeEvent) => props.setValue?.(!!e.target.checked),
+            onChange: (e: ChangeEvent) => {
+              touch();
+              props.setValue?.(!!e.target.checked);
+            },
           },
           () => props.label,
         ),
+        touched.value,
       );
   },
 });
@@ -183,7 +196,12 @@ export const A2uiChoicePicker = defineComponent({
   },
   setup(props) {
     const disabled = useDisabled();
+    const { touched, touch } = useTouched();
     const filter = ref('');
+    const set = (value: string[]) => {
+      touch();
+      props.setValue?.(value);
+    };
     const options = computed(() =>
       props.options
         .map((option) => ({
@@ -201,9 +219,9 @@ export const A2uiChoicePicker = defineComponent({
     function toggle(value: string, on: boolean) {
       if (multiple.value) {
         const rest = picked.value.filter((item) => item !== value);
-        props.setValue?.(on ? [...rest, value] : rest);
+        set(on ? [...rest, value] : rest);
       } else {
-        props.setValue?.(on ? [value] : []);
+        set(on ? [value] : []);
       }
     }
     return () => {
@@ -240,18 +258,17 @@ export const A2uiChoicePicker = defineComponent({
           value: picked.value,
           options: options.value,
           disabled: disabled.value,
-          onChange: (value: unknown) => props.setValue?.(value as string[]),
+          onChange: (value: unknown) => set(value as string[]),
         });
       } else {
         control = h(Radio.Group as Component, {
           value: picked.value[0],
           options: options.value,
           disabled: disabled.value,
-          onChange: (e: ChangeEvent) =>
-            props.setValue?.([String(e.target.value)]),
+          onChange: (e: ChangeEvent) => set([String(e.target.value)]),
         });
       }
-      return field(props, search ? [search, control] : control);
+      return field(props, search ? [search, control] : control, touched.value);
     };
   },
 });
@@ -269,6 +286,7 @@ export const A2uiSlider = defineComponent({
   },
   setup(props) {
     const disabled = useDisabled();
+    const { touched, touch } = useTouched();
     return () => {
       const step =
         props.steps && props.steps > 0
@@ -282,8 +300,12 @@ export const A2uiSlider = defineComponent({
           max: props.max,
           step,
           disabled: disabled.value,
-          onChange: (value: unknown) => props.setValue?.(Number(value)),
+          onChange: (value: unknown) => {
+            touch();
+            props.setValue?.(Number(value));
+          },
         }),
+        touched.value,
       );
     };
   },
@@ -306,8 +328,11 @@ export const A2uiDateTimeInput = defineComponent({
   },
   setup(props) {
     const disabled = useDisabled();
-    const change = (value: unknown) =>
+    const { touched, touch } = useTouched();
+    const change = (value: unknown) => {
+      touch();
       props.setValue?.(typeof value === 'string' ? value : '');
+    };
     const disabledDate = (current: DayLike) => {
       if (!current) return false;
       const day = current.format('YYYY-MM-DD');
@@ -319,7 +344,7 @@ export const A2uiDateTimeInput = defineComponent({
       const model = {
         value: props.value || undefined,
         disabled: disabled.value,
-        status: props.isValid === false ? 'error' : undefined,
+        status: touched.value && props.isValid === false ? 'error' : undefined,
         style: { width: '100%' },
         onChange: change,
       };
@@ -327,6 +352,7 @@ export const A2uiDateTimeInput = defineComponent({
         return field(
           props,
           h(TimePicker as Component, { ...model, valueFormat: 'HH:mm:ss' }),
+          touched.value,
         );
       }
       if (props.enableTime) {
@@ -338,6 +364,7 @@ export const A2uiDateTimeInput = defineComponent({
             disabledDate,
             valueFormat: 'YYYY-MM-DDTHH:mm:ss',
           }),
+          touched.value,
         );
       }
       return field(
@@ -347,6 +374,7 @@ export const A2uiDateTimeInput = defineComponent({
           disabledDate,
           valueFormat: 'YYYY-MM-DD',
         }),
+        touched.value,
       );
     };
   },

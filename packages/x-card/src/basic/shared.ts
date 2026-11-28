@@ -3,7 +3,7 @@
  * style every component applies (`weight`, accessibility), safe media URLs and
  * the labelled field shell.
  */
-import { computed, h, type PropType, type VNode } from 'vue';
+import { computed, h, ref, type PropType, type VNode } from 'vue';
 import { useXCardNode } from '../hooks/use-x-card-node';
 
 export type Plain = Record<string, unknown>;
@@ -44,6 +44,17 @@ export function rootAttrs(
   };
 }
 
+/** Check messages show once the user has changed the field, not on a fresh card. */
+export function useTouched() {
+  const touched = ref(false);
+  return {
+    touched,
+    touch: () => {
+      touched.value = true;
+    },
+  };
+}
+
 /** Whether the card is read-only. */
 export function useDisabled() {
   const ctx = useXCardNode();
@@ -74,8 +85,10 @@ const danger = 'var(--x-card-error-color, #ff4d4f)';
 export function field(
   props: CommonProps & { label?: unknown },
   control: VNode | VNode[],
+  showErrors = true,
 ) {
-  const errors = props.isValid === false ? props.validationErrors ?? [] : [];
+  const errors =
+    showErrors && props.isValid === false ? props.validationErrors ?? [] : [];
   return h(
     'label',
     rootAttrs(props, { display: 'flex', flexDirection: 'column', gap: '4px' }),
