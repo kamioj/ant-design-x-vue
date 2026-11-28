@@ -1,2 +1,2 @@
-# Built from kamioj/ant-design-x-vue feat/a2ui-web-core (packages/x-card).
+# Built from kamioj/ant-design-x-vue feat/a2ui-web-core (packages/x-card); THIRD_PARTY_LICENSES copied from there.
 # Rebuild: pnpm --filter @ant-design-x-vue/x-card build, copy dist/ here.
