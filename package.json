@@ -1,0 +1,65 @@
+{
+  "name": "@ant-design-x-vue/x-card",
+  "version": "2.11.0",
+  "description": "Vue renderer for A2UI v0.8 / v0.9 / v1.0 on @a2ui/web_core (port of @ant-design/x-card)",
+  "keywords": [
+    "A2UI",
+    "renderer",
+    "vue",
+    "ant-design"
+  ],
+  "homepage": "https://github.com/kamioj/ant-design-x-vue/tree/feat/a2ui-web-core/packages/x-card",
+  "bugs": {
+    "url": "https://github.com/wzc520pyfm/ant-design-x-vue/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kamioj/ant-design-x-vue",
+    "directory": "packages/x-card"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "wzc520pyfm",
+    "email": "wzc520pyf@163.com",
+    "url": "https://github.com/wzc520pyfm"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./basic": {
+      "types": "./dist/basic/index.d.ts",
+      "import": "./dist/basic.mjs",
+      "require": "./dist/basic.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@a2ui/web_core": "0.16.1",
+    "zod": "^3.25.76"
+  },
+  "peerDependencies": {
+    "@ant-design/icons-vue": ">=7.0.0",
+    "ant-design-vue": ">=4.0.0",
+    "vue": ">=3.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@ant-design/icons-vue": {
+      "optional": true
+    },
+    "ant-design-vue": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
