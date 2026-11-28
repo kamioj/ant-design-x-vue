@@ -1,10 +1,20 @@
 import { RendererCapabilities } from '@a2ui/web_core';
 import { HostCatalog } from './catalogs';
+import { ClientCatalog } from './client-catalog';
+export interface RendererCapabilitiesOptions {
+    /**
+     * Send the client catalogs' definitions inline (`inlineCatalogs`). Only do so
+     * when the agent accepts inline catalogs (`acceptsInlineCatalogs`).
+     */
+    inlineCatalogs?: boolean;
+}
 /**
- * The `renderer_capabilities` an agent needs to know what this renderer
- * speaks: the basic catalogs plus the host's own catalogs.
+ * The v1.0 `renderer_capabilities` an agent needs to know what this renderer
+ * speaks: the v1.0 basic catalog, the host's catalogs (e.g. an agent's
+ * function catalog) and the client catalogs, whose definitions go inline when
+ * `inlineCatalogs` is set.
  *
- * @param catalogs Extra catalogs, as passed to `XCard.Box`.
- * @param versions Protocol versions to describe; defaults to v1.0 only.
+ * Passing protocol versions instead of options keeps the 2.x behaviour: web_core
+ * describes every catalog for those versions.
  */
-export declare function getRendererCapabilities(catalogs?: HostCatalog[], versions?: ('v0.9' | '1.0')[]): RendererCapabilities;
+export declare function getRendererCapabilities(catalogs?: (HostCatalog | ClientCatalog)[], options?: RendererCapabilitiesOptions | ('v0.9' | '1.0')[]): RendererCapabilities;

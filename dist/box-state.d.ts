@@ -1,10 +1,11 @@
-import { SurfaceModel } from '@a2ui/web_core';
-import { ShallowRef } from 'vue';
+import { ComponentApi, SurfaceModel } from '@a2ui/web_core';
+import { Component, ShallowRef } from 'vue';
 import { HostCatalog, ProtocolVersionName } from './catalogs';
+import { ClientCatalog } from './client-catalog';
 import { ActionPayload, AgentFunctionHandler, RendererMessage } from './types/box';
 export interface BoxStateOptions {
     componentNames: () => string[];
-    catalogs: () => HostCatalog[] | undefined;
+    catalogs: () => (HostCatalog | ClientCatalog)[] | undefined;
     onAction: () => ((payload: ActionPayload) => void) | undefined;
     onAgentFunction: () => AgentFunctionHandler | undefined;
     onMessage: () => ((message: RendererMessage) => void) | undefined;
@@ -16,6 +17,13 @@ export declare function commandSurfaceId(cmd: Plain): string | undefined;
 export interface BoxState {
     /** bumps whenever a surface is created or deleted */
     readonly surfaces: ShallowRef<number>;
+    /** Vue components of the client catalogs, by component API */
+    readonly clientComponents: ShallowRef<Map<ComponentApi, Component | undefined>>;
+    /**
+     * Runs an agent's `callRendererFunction` message and resolves with the
+     * `rendererFunctionResponse` messages, without sending them anywhere.
+     */
+    callRendererFunction(message: Record<string, unknown>): Promise<RendererMessage[]>;
     getSurface(id: string): SurfaceModel | undefined;
     process(commands: Plain[]): void;
     reset(): void;

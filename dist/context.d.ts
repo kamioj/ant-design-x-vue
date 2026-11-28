@@ -1,10 +1,14 @@
-import { ComponentNode, SurfaceModel } from '@a2ui/web_core';
+import { ComponentApi, ComponentNode, SurfaceModel } from '@a2ui/web_core';
 import { Component, ComputedRef, InjectionKey, VNode } from 'vue';
 import { BoxState } from './box-state';
 import { MarkdownRenderer } from './types/box';
 export interface BoxContextValue {
     state: BoxState;
     components: Record<string, Component>;
+    /** Vue components of client catalog component APIs */
+    clientComponents: Map<ComponentApi, Component | undefined>;
+    /** Component for a node no Vue component was given for */
+    fallback?: Component;
     disabled: boolean;
     markdown?: MarkdownRenderer;
 }

@@ -1,6 +1,10 @@
 import { A2uiAudioPlayer, A2uiCard, A2uiColumn, A2uiDivider, A2uiIcon, A2uiImage, A2uiList, A2uiModal, A2uiRow, A2uiTabs, A2uiText, A2uiVideo } from './display';
 import { A2uiButton, A2uiCheckBox, A2uiChoicePicker, A2uiDateTimeInput, A2uiSlider, A2uiTextField } from './inputs';
 export { safeUrl } from './shared';
+/** For `XCard.Box`'s `fallbackComponent`: shows a component no Vue component was given for. */
+export declare const placeholderComponent: import('vue').DefineComponent<{}, () => import('vue').VNode<import('vue').RendererNode, import('vue').RendererElement, {
+    [key: string]: any;
+}>, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
 export declare const basicComponents: {
     Text: import('vue').DefineComponent<import('vue').ExtractPropTypes<{
         text: {

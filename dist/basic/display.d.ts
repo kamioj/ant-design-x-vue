@@ -839,3 +839,11 @@ export declare const A2uiModal: import('vue').DefineComponent<import('vue').Extr
     content: ChildRef;
     trigger: ChildRef;
 }, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;
+/**
+ * Stands in for a component no Vue component was given for (`XCard.Box`'s
+ * `fallbackComponent`): shows the component name and its resolved props, and
+ * renders its children. Useful while trying out a client catalog.
+ */
+export declare const A2uiPlaceholder: import('vue').DefineComponent<{}, () => import('vue').VNode<import('vue').RendererNode, import('vue').RendererElement, {
+    [key: string]: any;
+}>, {}, {}, {}, import('vue').ComponentOptionsMixin, import('vue').ComponentOptionsMixin, {}, string, import('vue').PublicProps, Readonly<{}> & Readonly<{}>, {}, {}, {}, {}, string, import('vue').ComponentProvideOptions, true, {}, any>;

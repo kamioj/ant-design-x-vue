@@ -1,43 +1,43 @@
-import { Divider as N, Modal as Y, Tabs as F, Image as z, Typography as H, TimePicker as L, DatePicker as D, Slider as R, Input as x, Tag as U, Checkbox as I, Radio as j, Button as W } from "ant-design-vue";
-import { computed as C, ref as b, h as l, defineComponent as o, watch as $, onBeforeUnmount as G } from "vue";
-import { u as T } from "./use-x-card-node-BpMN8pE2.mjs";
-import { WarningOutlined as _, SoundFilled as K, AudioMutedOutlined as B, SoundOutlined as Q, EyeInvisibleOutlined as X, EyeOutlined as Z, UploadOutlined as q, StopOutlined as J, StarOutlined as ee, StarTwoTone as te, StarFilled as ae, StepBackwardOutlined as le, StepForwardOutlined as ie, ShoppingCartOutlined as ne, ShareAltOutlined as ue, SettingOutlined as re, SendOutlined as de, SearchOutlined as oe, FastBackwardOutlined as ce, ReloadOutlined as se, PrinterOutlined as fe, CaretRightOutlined as ve, PictureOutlined as me, PhoneOutlined as P, UserOutlined as V, PayCircleOutlined as ye, PauseOutlined as ge, BellFilled as he, BellOutlined as be, EllipsisOutlined as Se, MoreOutlined as xe, MenuOutlined as Oe, MailOutlined as Ae, UnlockOutlined as Ce, LockOutlined as we, EnvironmentOutlined as Te, InfoCircleOutlined as M, HomeOutlined as ke, QuestionCircleOutlined as pe, FolderOutlined as Fe, HeartOutlined as De, HeartFilled as Be, FastForwardOutlined as Pe, ExclamationCircleOutlined as Ve, ScheduleOutlined as Ie, EditOutlined as Me, DownloadOutlined as Ee, DeleteOutlined as Ne, CloseOutlined as Ye, CheckOutlined as ze, CameraOutlined as He, CalendarOutlined as Le, PaperClipOutlined as Re, ArrowRightOutlined as Ue, ArrowLeftOutlined as je, PlusOutlined as We } from "@ant-design/icons-vue";
+import { Divider as E, Modal as z, Tabs as P, Image as Y, Typography as H, TimePicker as L, DatePicker as B, Slider as R, Input as x, Tag as j, Checkbox as M, Radio as U, Button as W } from "ant-design-vue";
+import { computed as C, ref as b, h as l, defineComponent as d, watch as $, onBeforeUnmount as G } from "vue";
+import { u as O } from "./use-x-card-node-BpMN8pE2.mjs";
+import { WarningOutlined as _, SoundFilled as Z, AudioMutedOutlined as D, SoundOutlined as J, EyeInvisibleOutlined as K, EyeOutlined as Q, UploadOutlined as X, StopOutlined as q, StarOutlined as ee, StarTwoTone as te, StarFilled as ae, StepBackwardOutlined as ie, StepForwardOutlined as le, ShoppingCartOutlined as ne, ShareAltOutlined as ue, SettingOutlined as re, SendOutlined as de, SearchOutlined as oe, FastBackwardOutlined as ce, ReloadOutlined as se, PrinterOutlined as fe, CaretRightOutlined as ve, PictureOutlined as me, PhoneOutlined as V, UserOutlined as I, PayCircleOutlined as ye, PauseOutlined as he, BellFilled as ge, BellOutlined as be, EllipsisOutlined as Se, MoreOutlined as xe, MenuOutlined as Oe, MailOutlined as Ae, UnlockOutlined as we, LockOutlined as Ce, EnvironmentOutlined as pe, InfoCircleOutlined as N, HomeOutlined as ke, QuestionCircleOutlined as Te, FolderOutlined as Fe, HeartOutlined as Pe, HeartFilled as Be, FastForwardOutlined as De, ExclamationCircleOutlined as Ve, ScheduleOutlined as Ie, EditOutlined as Me, DownloadOutlined as Ne, DeleteOutlined as Ee, CloseOutlined as ze, CheckOutlined as Ye, CameraOutlined as He, CalendarOutlined as Le, PaperClipOutlined as Re, ArrowRightOutlined as je, ArrowLeftOutlined as Ue, PlusOutlined as We } from "@ant-design/icons-vue";
 const $e = {
-  accountCircle: V,
+  accountCircle: I,
   add: We,
-  arrowBack: je,
-  arrowForward: Ue,
+  arrowBack: Ue,
+  arrowForward: je,
   attachFile: Re,
   calendarToday: Le,
-  call: P,
+  call: V,
   camera: He,
-  check: ze,
-  close: Ye,
-  delete: Ne,
-  download: Ee,
+  check: Ye,
+  close: ze,
+  delete: Ee,
+  download: Ne,
   edit: Me,
   event: Ie,
   error: Ve,
-  fastForward: Pe,
+  fastForward: De,
   favorite: Be,
-  favoriteOff: De,
+  favoriteOff: Pe,
   folder: Fe,
-  help: pe,
+  help: Te,
   home: ke,
-  info: M,
-  locationOn: Te,
-  lock: we,
-  lockOpen: Ce,
+  info: N,
+  locationOn: pe,
+  lock: Ce,
+  lockOpen: we,
   mail: Ae,
   menu: Oe,
   moreVert: xe,
   moreHoriz: Se,
   notificationsOff: be,
-  notifications: he,
-  pause: ge,
+  notifications: ge,
+  pause: he,
   payment: ye,
-  person: V,
-  phone: P,
+  person: I,
+  phone: V,
   photo: me,
   play: ve,
   print: fe,
@@ -48,21 +48,21 @@ const $e = {
   settings: re,
   share: ue,
   shoppingCart: ne,
-  skipNext: ie,
-  skipPrevious: le,
+  skipNext: le,
+  skipPrevious: ie,
   star: ae,
   starHalf: te,
   starOff: ee,
-  stop: J,
-  upload: q,
-  visibility: Z,
-  visibilityOff: X,
-  volumeDown: Q,
-  volumeMute: B,
-  volumeOff: B,
-  volumeUp: K,
+  stop: q,
+  upload: X,
+  visibility: Q,
+  visibilityOff: K,
+  volumeDown: J,
+  volumeMute: D,
+  volumeOff: D,
+  volumeUp: Z,
   warning: _
-}, Ge = M, c = {
+}, Ge = N, c = {
   weight: { type: Number, default: void 0 },
   accessibility: {
     type: Object,
@@ -71,7 +71,7 @@ const $e = {
   isValid: { type: Boolean, default: void 0 },
   validationErrors: { type: Array, default: void 0 }
 };
-function s(e, t = {}) {
+function f(e, t = {}) {
   var a, i;
   return {
     style: {
@@ -83,7 +83,7 @@ function s(e, t = {}) {
     "aria-description": ((i = e.accessibility) == null ? void 0 : i.description) || void 0
   };
 }
-function O() {
+function A() {
   const e = b(!1);
   return {
     touched: e,
@@ -93,10 +93,10 @@ function O() {
   };
 }
 function S() {
-  const e = T();
+  const e = O();
   return C(() => !!(e != null && e.disabled.value));
 }
-function w(e) {
+function p(e) {
   if (typeof e != "string" || !e.trim()) return "";
   const t = e.trim();
   if (t.startsWith("//")) return "";
@@ -107,12 +107,12 @@ function w(e) {
     return "";
   }
 }
-const _e = "var(--x-card-text-secondary, #8c8c8c)", Ke = "var(--x-card-error-color, #ff4d4f)";
-function h(e, t, a = !0) {
+const _e = "var(--x-card-text-secondary, #8c8c8c)", Ze = "var(--x-card-error-color, #ff4d4f)";
+function g(e, t, a = !0) {
   const i = a && e.isValid === !1 ? e.validationErrors ?? [] : [];
   return l(
     "label",
-    s(e, { display: "flex", flexDirection: "column", gap: "4px" }),
+    f(e, { display: "flex", flexDirection: "column", gap: "4px" }),
     [
       e.label ? l(
         "span",
@@ -123,19 +123,19 @@ function h(e, t, a = !0) {
       ...i.map(
         (u) => l(
           "span",
-          { role: "alert", style: { fontSize: "12px", color: Ke } },
+          { role: "alert", style: { fontSize: "12px", color: Ze } },
           u
         )
       )
     ]
   );
 }
-const Qe = {
+const Je = {
   start: "flex-start",
   center: "center",
   end: "flex-end",
   stretch: "stretch"
-}, Xe = {
+}, Ke = {
   start: "flex-start",
   center: "center",
   end: "flex-end",
@@ -143,7 +143,7 @@ const Qe = {
   spaceAround: "space-around",
   spaceEvenly: "space-evenly",
   stretch: "stretch"
-}, E = "var(--x-card-text-secondary, #8c8c8c)", Ze = o({
+}, T = "var(--x-card-text-secondary, #8c8c8c)", Qe = d({
   name: "A2uiText",
   props: {
     ...c,
@@ -151,37 +151,37 @@ const Qe = {
     variant: { type: String, default: "body" }
   },
   setup(e) {
-    const t = T();
+    const t = O();
     return () => {
       const a = e.text === null || e.text === void 0 ? "" : String(e.text), i = /^h[1-5]$/.test(e.variant) ? Number(e.variant.slice(1)) : 0;
       if (i)
         return l(
           H.Title,
           {
-            ...s(e, { margin: 0 }),
+            ...f(e, { margin: 0 }),
             level: i
           },
           () => a
         );
-      const n = e.variant === "caption" ? { fontSize: "12px", color: E } : {}, r = t == null ? void 0 : t.markdown.value;
+      const n = e.variant === "caption" ? { fontSize: "12px", color: T } : {}, r = t == null ? void 0 : t.markdown.value;
       return r ? l("div", {
-        ...s(e, n),
+        ...f(e, n),
         class: "x-card-markdown",
         innerHTML: r(a)
       }) : l(
         "div",
-        s(e, { whiteSpace: "pre-wrap", ...n }),
+        f(e, { whiteSpace: "pre-wrap", ...n }),
         a
       );
     };
   }
-}), qe = {
+}), Xe = {
   icon: 24,
   avatar: 40,
   smallFeature: 80,
   mediumFeature: 160,
   largeFeature: 240
-}, Je = o({
+}, qe = d({
   name: "A2uiImage",
   props: {
     ...c,
@@ -192,11 +192,11 @@ const Qe = {
   },
   setup(e) {
     return () => {
-      const t = w(e.url);
+      const t = p(e.url);
       if (!t) return null;
-      const a = qe[e.variant];
-      return l(z, {
-        ...s(e),
+      const a = Xe[e.variant];
+      return l(Y, {
+        ...f(e),
         src: t,
         alt: e.description || void 0,
         preview: !1,
@@ -209,7 +209,7 @@ const Qe = {
       });
     };
   }
-}), et = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]+$/, tt = o({
+}), et = /^[MmLlHhVvCcSsQqTtAaZz0-9eE.,+\-\s]+$/, tt = d({
   name: "A2uiIcon",
   props: {
     ...c,
@@ -223,7 +223,7 @@ const Qe = {
         return !et.test(t) || t.length > 4e3 ? null : l(
           "svg",
           {
-            ...s(e, { fontSize: "18px" }),
+            ...f(e, { fontSize: "18px" }),
             viewBox: "0 0 24 24",
             width: "1em",
             height: "1em",
@@ -232,10 +232,10 @@ const Qe = {
           [l("path", { d: t })]
         );
       const a = typeof e.name == "string" && $e[e.name] || Ge;
-      return l(a, s(e, { fontSize: "18px" }));
+      return l(a, f(e, { fontSize: "18px" }));
     };
   }
-}), at = o({
+}), at = d({
   name: "A2uiVideo",
   props: {
     ...c,
@@ -244,21 +244,21 @@ const Qe = {
   },
   setup(e) {
     return () => {
-      const t = w(e.url);
+      const t = p(e.url);
       return t ? l("video", {
-        ...s(e, {
+        ...f(e, {
           width: "100%",
           maxWidth: "480px",
           borderRadius: "6px"
         }),
         src: t,
-        poster: w(e.posterUrl) || void 0,
+        poster: p(e.posterUrl) || void 0,
         controls: !0,
         preload: "metadata"
       }) : null;
     };
   }
-}), lt = o({
+}), it = d({
   name: "A2uiAudioPlayer",
   props: {
     ...c,
@@ -267,10 +267,10 @@ const Qe = {
   },
   setup(e) {
     return () => {
-      const t = w(e.url);
+      const t = p(e.url);
       return t ? l(
         "div",
-        s(e, {
+        f(e, {
           display: "flex",
           flexDirection: "column",
           gap: "4px"
@@ -278,7 +278,7 @@ const Qe = {
         [
           e.description ? l(
             "span",
-            { style: { fontSize: "12px", color: E } },
+            { style: { fontSize: "12px", color: T } },
             e.description
           ) : null,
           l("audio", {
@@ -292,8 +292,8 @@ const Qe = {
     };
   }
 });
-function p(e, t) {
-  return o({
+function F(e, t) {
+  return d({
     name: e,
     props: {
       ...c,
@@ -307,14 +307,14 @@ function p(e, t) {
         const u = t === "row" || t === "list" && a.direction === "horizontal";
         return l(
           "div",
-          s(a, {
+          f(a, {
             display: "flex",
             flexDirection: u ? "row" : "column",
             flexWrap: t === "row" ? "wrap" : void 0,
             overflowX: t === "list" && u ? "auto" : void 0,
             gap: "8px",
-            alignItems: Qe[a.align] ?? (u ? "center" : "stretch"),
-            justifyContent: Xe[a.justify]
+            alignItems: Je[a.align] ?? (u ? "center" : "stretch"),
+            justifyContent: Ke[a.justify]
           }),
           (n = i.default) == null ? void 0 : n.call(i)
         );
@@ -322,7 +322,7 @@ function p(e, t) {
     }
   });
 }
-const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList", "list"), rt = o({
+const lt = F("A2uiRow", "row"), nt = F("A2uiColumn", "column"), ut = F("A2uiList", "list"), rt = d({
   name: "A2uiCard",
   props: c,
   setup(e, { slots: t }) {
@@ -330,7 +330,7 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       var a;
       return l(
         "div",
-        s(e, {
+        f(e, {
           padding: "12px",
           border: "1px solid var(--x-card-border-color, #d9d9d9)",
           borderRadius: "8px"
@@ -339,16 +339,16 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       );
     };
   }
-}), dt = o({
+}), dt = d({
   name: "A2uiDivider",
   props: { ...c, axis: { type: String, default: "horizontal" } },
   setup(e) {
-    return () => l(N, {
-      ...s(e, { margin: "4px 0" }),
+    return () => l(E, {
+      ...f(e, { margin: "4px 0" }),
       type: e.axis === "vertical" ? "vertical" : "horizontal"
     });
   }
-}), ot = o({
+}), ot = d({
   name: "A2uiTabs",
   props: {
     ...c,
@@ -358,24 +358,24 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
     }
   },
   setup(e) {
-    const t = T(), a = b("0");
+    const t = O(), a = b("0");
     return () => l(
-      F,
+      P,
       {
-        ...s(e),
+        ...f(e),
         activeKey: a.value,
         onChange: (i) => a.value = String(i)
       },
       () => e.tabs.map(
         (i, u) => l(
-          F.TabPane,
+          P.TabPane,
           { key: String(u), tab: String(i.title ?? "") },
           () => t == null ? void 0 : t.buildChild(i.child)
         )
       )
     );
   }
-}), ct = o({
+}), ct = d({
   name: "A2uiModal",
   props: {
     ...c,
@@ -389,8 +389,8 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
     }
   },
   setup(e) {
-    const t = T(), a = b(!1);
-    return () => l("span", s(e), [
+    const t = O(), a = b(!1);
+    return () => l("span", f(e), [
       l(
         "span",
         {
@@ -400,7 +400,7 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
         [t == null ? void 0 : t.buildChild(e.trigger)]
       ),
       l(
-        Y,
+        z,
         {
           open: a.value,
           footer: null,
@@ -411,10 +411,50 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       )
     ]);
   }
-}), A = () => ({
+}), st = d({
+  name: "A2uiPlaceholder",
+  inheritAttrs: !1,
+  setup(e, { attrs: t, slots: a }) {
+    const i = O();
+    return () => {
+      var n;
+      const u = {};
+      for (const [r, s] of Object.entries(t))
+        typeof s == "function" || /^on[A-Z]/.test(r) || (u[r] = s);
+      return l(
+        "div",
+        {
+          style: {
+            padding: "8px",
+            border: "1px dashed var(--x-card-border-color, #d9d9d9)",
+            borderRadius: "6px",
+            fontSize: "12px",
+            minWidth: 0
+          }
+        },
+        [
+          l("div", { style: { fontWeight: 600 } }, (i == null ? void 0 : i.node.type) ?? "组件"),
+          l(
+            "pre",
+            {
+              style: {
+                margin: "4px 0 0",
+                whiteSpace: "pre-wrap",
+                wordBreak: "break-all",
+                color: T
+              }
+            },
+            JSON.stringify(u, null, 2)
+          ),
+          (n = a.default) == null ? void 0 : n.call(a)
+        ]
+      );
+    };
+  }
+}), w = () => ({
   type: Function,
   default: void 0
-}), st = o({
+}), ft = d({
   name: "A2uiButton",
   props: {
     ...c,
@@ -436,7 +476,7 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
     return () => l(
       W,
       {
-        ...s(e),
+        ...f(e),
         type: e.variant === "primary" ? "primary" : e.variant === "borderless" ? "link" : "default",
         disabled: a.value || e.isValid === !1,
         loading: i.value,
@@ -448,64 +488,64 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       }
     );
   }
-}), ft = 400, vt = o({
+}), vt = 400, mt = d({
   name: "A2uiTextField",
   props: {
     ...c,
     label: { type: String, default: "" },
     value: { type: [String, Number], default: void 0 },
-    setValue: A(),
+    setValue: w(),
     placeholder: { type: String, default: "" },
     variant: { type: String, default: "shortText" }
   },
   setup(e) {
-    const t = S(), { touched: a, touch: i } = O(), u = b(
+    const t = S(), { touched: a, touch: i } = A(), u = b(
       e.value === void 0 || e.value === null ? "" : String(e.value)
     );
     let n;
     const r = () => {
-      var g;
+      var h;
       n && clearTimeout(n), n = void 0;
-      const d = u.value;
-      String(e.value ?? "") !== d && (i(), (g = e.setValue) == null || g.call(e, d));
+      const o = u.value;
+      String(e.value ?? "") !== o && (i(), (h = e.setValue) == null || h.call(e, o));
     };
     $(
       () => e.value,
-      (d) => {
-        n || (u.value = d == null ? "" : String(d));
+      (o) => {
+        n || (u.value = o == null ? "" : String(o));
       }
     ), G(r);
-    const m = (d) => {
-      u.value = String(d.target.value ?? ""), n && clearTimeout(n), n = setTimeout(r, ft);
+    const s = (o) => {
+      u.value = String(o.target.value ?? ""), n && clearTimeout(n), n = setTimeout(r, vt);
     };
     return () => {
-      const d = {
+      const o = {
         value: u.value,
         placeholder: e.placeholder || void 0,
         disabled: t.value,
         status: a.value && e.isValid === !1 ? "error" : void 0,
-        onChange: m,
+        onChange: s,
         onBlur: r,
         onPressEnter: r
       };
-      let g;
-      return e.variant === "longText" ? g = l(x.TextArea, { ...d, rows: 3 }) : e.variant === "obscured" ? g = l(x.Password, d) : e.variant === "number" ? g = l(x, { ...d, type: "number" }) : g = l(x, d), h(e, g, a.value);
+      let h;
+      return e.variant === "longText" ? h = l(x.TextArea, { ...o, rows: 3 }) : e.variant === "obscured" ? h = l(x.Password, o) : e.variant === "number" ? h = l(x, { ...o, type: "number" }) : h = l(x, o), g(e, h, a.value);
     };
   }
-}), mt = o({
+}), yt = d({
   name: "A2uiCheckBox",
   props: {
     ...c,
     label: { type: String, default: "" },
     value: { type: Boolean, default: void 0 },
-    setValue: A()
+    setValue: w()
   },
   setup(e) {
-    const t = S(), { touched: a, touch: i } = O();
-    return () => h(
+    const t = S(), { touched: a, touch: i } = A();
+    return () => g(
       { ...e, label: void 0 },
       l(
-        I,
+        M,
         {
           checked: !!e.value,
           disabled: t.value,
@@ -519,7 +559,7 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       a.value
     );
   }
-}), yt = o({
+}), ht = d({
   name: "A2uiChoicePicker",
   props: {
     ...c,
@@ -532,66 +572,66 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       default: () => []
     },
     value: { type: Array, default: void 0 },
-    setValue: A()
+    setValue: w()
   },
   setup(e) {
-    const t = S(), { touched: a, touch: i } = O(), u = b(""), n = (f) => {
+    const t = S(), { touched: a, touch: i } = A(), u = b(""), n = (v) => {
       var y;
-      i(), (y = e.setValue) == null || y.call(e, f);
+      i(), (y = e.setValue) == null || y.call(e, v);
     }, r = C(
-      () => e.options.map((f) => ({
-        label: String(f.label ?? f.value),
-        value: f.value
+      () => e.options.map((v) => ({
+        label: String(v.label ?? v.value),
+        value: v.value
       })).filter(
-        (f) => !u.value || f.label.includes(u.value)
+        (v) => !u.value || v.label.includes(u.value)
       )
-    ), m = C(
+    ), s = C(
       () => Array.isArray(e.value) ? e.value : []
-    ), d = C(() => e.variant === "multipleSelection");
-    function g(f, y) {
-      if (d.value) {
-        const v = m.value.filter((k) => k !== f);
-        n(y ? [...v, f] : v);
+    ), o = C(() => e.variant === "multipleSelection");
+    function h(v, y) {
+      if (o.value) {
+        const m = s.value.filter((k) => k !== v);
+        n(y ? [...m, v] : m);
       } else
-        n(y ? [f] : []);
+        n(y ? [v] : []);
     }
     return () => {
-      const f = e.filterable ? l(x, {
+      const v = e.filterable ? l(x, {
         size: "small",
         allowClear: !0,
         placeholder: "筛选",
         value: u.value,
-        onChange: (v) => u.value = String(v.target.value ?? "")
+        onChange: (m) => u.value = String(m.target.value ?? "")
       }) : null;
       let y;
       return e.displayStyle === "chips" ? y = l(
         "div",
         { style: { display: "flex", flexWrap: "wrap", gap: "6px" } },
         r.value.map(
-          (v) => l(
-            U.CheckableTag,
+          (m) => l(
+            j.CheckableTag,
             {
-              key: v.value,
-              checked: m.value.includes(v.value),
-              onChange: (k) => !t.value && g(v.value, k)
+              key: m.value,
+              checked: s.value.includes(m.value),
+              onChange: (k) => !t.value && h(m.value, k)
             },
-            () => v.label
+            () => m.label
           )
         )
-      ) : d.value ? y = l(I.Group, {
-        value: m.value,
+      ) : o.value ? y = l(M.Group, {
+        value: s.value,
         options: r.value,
         disabled: t.value,
-        onChange: (v) => n(v)
-      }) : y = l(j.Group, {
-        value: m.value[0],
+        onChange: (m) => n(m)
+      }) : y = l(U.Group, {
+        value: s.value[0],
         options: r.value,
         disabled: t.value,
-        onChange: (v) => n([String(v.target.value)])
-      }), h(e, f ? [f, y] : y, a.value);
+        onChange: (m) => n([String(m.target.value)])
+      }), g(e, v ? [v, y] : y, a.value);
     };
   }
-}), gt = o({
+}), gt = d({
   name: "A2uiSlider",
   props: {
     ...c,
@@ -600,13 +640,13 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
     max: { type: Number, default: 100 },
     steps: { type: Number, default: void 0 },
     value: { type: Number, default: void 0 },
-    setValue: A()
+    setValue: w()
   },
   setup(e) {
-    const t = S(), { touched: a, touch: i } = O();
+    const t = S(), { touched: a, touch: i } = A();
     return () => {
       const u = e.steps && e.steps > 0 ? (e.max - e.min) / e.steps : 1;
-      return h(
+      return g(
         e,
         l(R, {
           value: Number(e.value ?? e.min),
@@ -623,26 +663,26 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       );
     };
   }
-}), ht = o({
+}), bt = d({
   name: "A2uiDateTimeInput",
   props: {
     ...c,
     label: { type: String, default: "" },
     value: { type: String, default: void 0 },
-    setValue: A(),
+    setValue: w(),
     enableDate: { type: Boolean, default: !0 },
     enableTime: { type: Boolean, default: !1 },
     min: { type: String, default: void 0 },
     max: { type: String, default: void 0 }
   },
   setup(e) {
-    const t = S(), { touched: a, touch: i } = O(), u = (r) => {
-      var m;
-      i(), (m = e.setValue) == null || m.call(e, typeof r == "string" ? r : "");
+    const t = S(), { touched: a, touch: i } = A(), u = (r) => {
+      var s;
+      i(), (s = e.setValue) == null || s.call(e, typeof r == "string" ? r : "");
     }, n = (r) => {
       if (!r) return !1;
-      const m = r.format("YYYY-MM-DD");
-      return !!(e.min && m < e.min.slice(0, 10) || e.max && m > e.max.slice(0, 10));
+      const s = r.format("YYYY-MM-DD");
+      return !!(e.min && s < e.min.slice(0, 10) || e.max && s > e.max.slice(0, 10));
     };
     return () => {
       const r = {
@@ -652,22 +692,22 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
         style: { width: "100%" },
         onChange: u
       };
-      return e.enableTime && !e.enableDate ? h(
+      return e.enableTime && !e.enableDate ? g(
         e,
         l(L, { ...r, valueFormat: "HH:mm:ss" }),
         a.value
-      ) : e.enableTime ? h(
+      ) : e.enableTime ? g(
         e,
-        l(D, {
+        l(B, {
           ...r,
           showTime: !0,
           disabledDate: n,
           valueFormat: "YYYY-MM-DDTHH:mm:ss"
         }),
         a.value
-      ) : h(
+      ) : g(
         e,
-        l(D, {
+        l(B, {
           ...r,
           disabledDate: n,
           valueFormat: "YYYY-MM-DD"
@@ -676,45 +716,46 @@ const it = p("A2uiRow", "row"), nt = p("A2uiColumn", "column"), ut = p("A2uiList
       );
     };
   }
-}), At = {
-  Text: Ze,
-  Image: Je,
+}), wt = st, Ct = {
+  Text: Qe,
+  Image: qe,
   Icon: tt,
   Video: at,
-  AudioPlayer: lt,
-  Row: it,
+  AudioPlayer: it,
+  Row: lt,
   Column: nt,
   List: ut,
   Card: rt,
   Tabs: ot,
   Modal: ct,
   Divider: dt,
-  Button: st,
-  TextField: vt,
-  CheckBox: mt,
-  ChoicePicker: yt,
+  Button: ft,
+  TextField: mt,
+  CheckBox: yt,
+  ChoicePicker: ht,
   Slider: gt,
-  DateTimeInput: ht
+  DateTimeInput: bt
 };
 export {
-  lt as A2uiAudioPlayer,
-  st as A2uiButton,
+  it as A2uiAudioPlayer,
+  ft as A2uiButton,
   rt as A2uiCard,
-  mt as A2uiCheckBox,
-  yt as A2uiChoicePicker,
+  yt as A2uiCheckBox,
+  ht as A2uiChoicePicker,
   nt as A2uiColumn,
-  ht as A2uiDateTimeInput,
+  bt as A2uiDateTimeInput,
   dt as A2uiDivider,
   tt as A2uiIcon,
-  Je as A2uiImage,
+  qe as A2uiImage,
   ut as A2uiList,
   ct as A2uiModal,
-  it as A2uiRow,
+  lt as A2uiRow,
   gt as A2uiSlider,
   ot as A2uiTabs,
-  Ze as A2uiText,
-  vt as A2uiTextField,
+  Qe as A2uiText,
+  mt as A2uiTextField,
   at as A2uiVideo,
-  At as basicComponents,
-  w as safeUrl
+  Ct as basicComponents,
+  wt as placeholderComponent,
+  p as safeUrl
 };
