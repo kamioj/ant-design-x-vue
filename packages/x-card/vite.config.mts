@@ -1,9 +1,9 @@
-import { defineConfig } from 'vitest/config';
-import { resolve } from 'node:path';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
+import { resolve } from 'node:path';
 import VueMacros from 'unplugin-vue-macros/vite';
 import dts from 'vite-plugin-dts';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -25,13 +25,20 @@ export default defineConfig({
   ],
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/index.ts'),
-      name: 'AntDesignXVueCard',
+      entry: {
+        index: resolve(__dirname, 'src/index.ts'),
+        basic: resolve(__dirname, 'src/basic/index.ts'),
+      },
       formats: ['es', 'cjs'],
-      fileName: (format) => `index.${format === 'es' ? 'mjs' : 'js'}`,
+      fileName: (format, entry) => `${entry}.${format === 'es' ? 'mjs' : 'js'}`,
     },
     rollupOptions: {
-      external: ['vue'],
+      // web_core, zod and the UI libraries stay dependencies of the host app
+      external: (id) =>
+        id === 'vue' ||
+        /^(@a2ui\/web_core|zod|ant-design-vue|@ant-design\/icons-vue)(\/|$)/.test(
+          id,
+        ),
       output: {
         globals: {
           vue: 'Vue',

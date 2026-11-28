@@ -2,8 +2,6 @@ import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 import { defineComponent, h, nextTick } from 'vue';
 import { clearCatalogCache, registerCatalog, XCard } from '../index';
-import { extractDataUpdatesV09, resolvePropsV09 } from '../Card.v0.9';
-import { applyDataModelUpdateV08, extractDataUpdatesV08, resolvePropsV08 } from '../Card.v0.8';
 
 const Text = defineComponent({
   name: 'Text',
@@ -17,8 +15,7 @@ const Field = defineComponent({
   name: 'Field',
   props: {
     label: { type: String, default: '' },
-    action: { type: Object, default: undefined },
-    onAction: { type: Function, default: undefined },
+    target: { type: String, default: '' },
     onDataChange: { type: Function, default: undefined },
   },
   setup(props) {
@@ -26,16 +23,11 @@ const Field = defineComponent({
       h('input', {
         class: 'x-card-field',
         'data-label': props.label,
-        onInput: (e: Event) => {
-          const value = (e.target as HTMLInputElement).value;
-          const ctx: Record<string, any> = {};
-          if (props.action?.event?.context) {
-            for (const key of Object.keys(props.action.event.context)) {
-              ctx[key] = value;
-            }
-          }
-          props.onAction?.(props.action?.event?.name || 'change', ctx);
-        },
+        onInput: (e: Event) =>
+          props.onDataChange?.(
+            props.target,
+            (e.target as HTMLInputElement).value,
+          ),
       });
   },
 });
@@ -54,7 +46,8 @@ const Submit = defineComponent({
         {
           class: 'x-card-submit',
           type: 'button',
-          onClick: () => props.onAction?.(props.action?.event?.name || 'submit', {}),
+          onClick: () =>
+            props.onAction?.(props.action?.event?.name || 'submit', {}),
         },
         props.text,
       );
@@ -81,15 +74,23 @@ describe('x-card A2UI deepen', () => {
       components: { Text: { type: 'object' } },
     });
     const commands = [
-      { version: 'v0.9' as const, createSurface: { surfaceId: 's', catalogId: 'local://bind' } },
+      {
+        version: 'v0.9' as const,
+        createSurface: { surfaceId: 's', catalogId: 'local://bind' },
+      },
       {
         version: 'v0.9' as const,
         updateComponents: {
           surfaceId: 's',
-          components: [{ id: 'root', component: 'Text', text: { path: '/hello' } }],
+          components: [
+            { id: 'root', component: 'Text', text: { path: '/hello' } },
+          ],
         },
       },
-      { version: 'v0.9' as const, updateDataModel: { surfaceId: 's', path: '/hello', value: 'streamed' } },
+      {
+        version: 'v0.9' as const,
+        updateDataModel: { surfaceId: 's', path: '/hello', value: 'streamed' },
+      },
     ];
     const wrapper = mount(XCard.Box, {
       props: { commands, components: { Text } },
@@ -113,7 +114,10 @@ describe('x-card A2UI deepen', () => {
     });
     const payloads: any[] = [];
     const commands = [
-      { version: 'v0.9' as const, createSurface: { surfaceId: 'form', catalogId: 'local://form' } },
+      {
+        version: 'v0.9' as const,
+        createSurface: { surfaceId: 'form', catalogId: 'local://form' },
+      },
       {
         version: 'v0.9' as const,
         updateComponents: {
@@ -124,12 +128,7 @@ describe('x-card A2UI deepen', () => {
               id: 'name',
               component: 'Field',
               label: 'Name',
-              action: {
-                event: {
-                  name: 'field-change',
-                  context: { username: { path: '/form/username', label: '用户名' } },
-                },
-              },
+              target: '/form/username',
             },
             {
               id: 'go',
@@ -139,7 +138,7 @@ describe('x-card A2UI deepen', () => {
                 event: {
                   name: 'submit',
                   context: {
-                    username: { path: '/form/username', label: '用户名' },
+                    username: { path: '/form/username' },
                     note: 'ok',
                   },
                 },
@@ -164,7 +163,7 @@ describe('x-card A2UI deepen', () => {
     await flush();
     const submit = payloads.find((p) => p.name === 'submit');
     expect(submit).toBeTruthy();
-    expect(submit.context.username).toEqual({ label: '用户名', value: 'Ada' });
+    expect(submit.context.username).toBe('Ada');
     expect(submit.context.note).toBe('ok');
     wrapper.unmount();
     clearCatalogCache();
@@ -204,10 +203,17 @@ describe('x-card A2UI deepen', () => {
     registerCatalog({
       $id: 'local://dc',
       catalogId: 'local://dc',
-      components: { Wrap: { type: 'object' }, Writer: { type: 'object' }, Reader: { type: 'object' } },
+      components: {
+        Wrap: { type: 'object' },
+        Writer: { type: 'object' },
+        Reader: { type: 'object' },
+      },
     });
     const commands = [
-      { version: 'v0.9' as const, createSurface: { surfaceId: 'dc', catalogId: 'local://dc' } },
+      {
+        version: 'v0.9' as const,
+        createSurface: { surfaceId: 'dc', catalogId: 'local://dc' },
+      },
       {
         version: 'v0.9' as const,
         updateComponents: {
@@ -257,55 +263,5 @@ describe('x-card A2UI deepen', () => {
     await flush();
     expect(wrapper.find('.x-card-text').text()).toBe('from-v08');
     wrapper.unmount();
-  });
-});
-
-describe('versioned helpers', () => {
-  it('resolvePropsV09 keeps action.event.context paths', () => {
-    const result = resolvePropsV09(
-      {
-        name: { path: '/user/name' },
-        action: { event: { name: 'go', context: { userName: { path: '/user/name' } } } },
-      },
-      { user: { name: 'Ada' } },
-    );
-    expect(result.name).toBe('Ada');
-    expect(result.action.event.context.userName).toEqual({ path: '/user/name' });
-  });
-
-  it('extractDataUpdatesV09 reads component context', () => {
-    expect(
-      extractDataUpdatesV09(
-        { event: { context: { username: { path: '/form/username' } } } },
-        { username: 'Ada' },
-      ),
-    ).toEqual([{ path: '/form/username', value: 'Ada' }]);
-  });
-
-  it('resolvePropsV08 keeps action.context write targets', () => {
-    const result = resolvePropsV08(
-      {
-        text: { literalString: 'Hi' },
-        action: { name: 'go', context: [{ key: 'title', value: { path: '/title' } }] },
-      },
-      { title: 'T' },
-    );
-    expect(result.text).toBe('Hi');
-    expect(result.action.context[0].value).toEqual({ path: '/title' });
-  });
-
-  it('extractDataUpdatesV08 and applyDataModelUpdateV08', () => {
-    expect(
-      extractDataUpdatesV08(
-        { context: [{ key: 'title', value: { path: '/title' } }] },
-        { title: 'X' },
-      ),
-    ).toEqual([{ path: '/title', value: 'X' }]);
-    expect(
-      applyDataModelUpdateV08({}, [
-        { key: 'title', valueString: 'A' },
-        { key: 'res', valueMap: [{ key: 'time', valueString: 'now' }] },
-      ]),
-    ).toEqual({ title: 'A', res: { time: 'now' } });
   });
 });

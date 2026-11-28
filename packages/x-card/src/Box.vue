@@ -4,115 +4,103 @@ import {
   markRaw,
   onBeforeUnmount,
   provide,
-  ref,
   watch,
   type Component,
 } from 'vue';
-import {
-  createCatalogRegistry,
-  loadCatalog,
-  type Catalog,
-  type CatalogFetchOptions,
-} from './catalog';
+import { createBoxState } from './box-state';
+import type { HostCatalog } from './catalogs';
+import type { CatalogFetchOptions } from './catalog';
 import { boxContextKey } from './context';
-import type { ActionPayload } from './types/box';
-import type { A2UICommand_v0_9 } from './types/command_v0.9';
-import type { XAgentCommand_v0_8 } from './types/command_v0.8';
+import type {
+  ActionPayload,
+  AgentFunctionHandler,
+  MarkdownRenderer,
+  RendererMessage,
+  XCardCommand,
+} from './types/box';
 
 defineOptions({ name: 'AXCardBox' });
 
 const props = defineProps<{
-  commands?: (A2UICommand_v0_9 | XAgentCommand_v0_8)[];
+  commands?: XCardCommand[];
   components?: Record<string, any>;
   onAction?: (payload: ActionPayload) => void;
+  onAgentFunction?: AgentFunctionHandler;
+  onMessage?: (message: RendererMessage) => void;
+  catalogs?: HostCatalog[];
+  disabled?: boolean;
+  markdown?: MarkdownRenderer;
   catalogOptions?: CatalogFetchOptions;
 }>();
 
 const rawComponents = computed(() => {
-  const src = props.components || {};
   const next: Record<string, Component> = {};
-  for (const [name, comp] of Object.entries(src)) {
+  for (const [name, comp] of Object.entries(props.components || {})) {
     next[name] = markRaw(comp as Component);
   }
   return next;
 });
 
-const catalogMap = ref(new Map<string, Catalog>());
-const surfaceCatalogMap = ref(new Map<string, string>());
-const processedCommandsCount = ref(0);
-
-// A Box owns its remote catalog cache so two apps (or two SSR renders) can
-// never see each other's catalogs. Callers can inject their own registry.
-const ownCatalogRegistry = createCatalogRegistry();
-const catalogOptions = computed<CatalogFetchOptions>(() => ({
-  ...props.catalogOptions,
-  registry: props.catalogOptions?.registry ?? ownCatalogRegistry,
-}));
-
-onBeforeUnmount(() => {
-  if (!props.catalogOptions?.registry) {
-    ownCatalogRegistry.clear();
-  }
+const state = createBoxState({
+  componentNames: () => Object.keys(props.components || {}),
+  catalogs: () => props.catalogs,
+  onAction: () => props.onAction,
+  onAgentFunction: () => props.onAgentFunction,
+  onMessage: () => props.onMessage,
+  disabled: () => !!props.disabled,
 });
 
-watch(
-  () => props.commands,
-  (commands) => {
-    if (!commands || commands.length === 0) {
-      processedCommandsCount.value = 0;
-      return;
-    }
-    if (commands.length < processedCommandsCount.value) {
-      processedCommandsCount.value = 0;
-    }
-    const newCommands = commands.slice(processedCommandsCount.value);
-    if (newCommands.length === 0) return;
+let processed = 0;
+let processedList: unknown[] | undefined;
 
-    for (const cmd of newCommands) {
-      if ('createSurface' in cmd) {
-        const { surfaceId, catalogId } = (cmd as A2UICommand_v0_9 & { createSurface: any })
-          .createSurface;
-        if (catalogId) {
-          if (surfaceCatalogMap.value.get(surfaceId) !== catalogId) {
-            const next = new Map(surfaceCatalogMap.value);
-            next.set(surfaceId, catalogId);
-            surfaceCatalogMap.value = next;
-          }
-          loadCatalog(catalogId, catalogOptions.value)
-            .then((catalog) => {
-              if (catalogMap.value.has(catalogId)) return;
-              const next = new Map(catalogMap.value);
-              next.set(catalogId, catalog);
-              catalogMap.value = next;
-            })
-            .catch((error) => {
-              console.error(`Failed to load catalog ${catalogId}:`, error);
-            });
-        }
-      }
-      if ('deleteSurface' in cmd) {
-        const surfaceId = (cmd as { deleteSurface: { surfaceId: string } }).deleteSurface.surfaceId;
-        if (surfaceCatalogMap.value.has(surfaceId)) {
-          const next = new Map(surfaceCatalogMap.value);
-          next.delete(surfaceId);
-          surfaceCatalogMap.value = next;
-        }
-      }
-    }
-    processedCommandsCount.value = commands.length;
+function sync(commands: XCardCommand[] | undefined) {
+  const list = commands ?? [];
+  // a different or shorter list means a new conversation of commands: start over
+  const restart =
+    list.length < processed ||
+    (processedList !== undefined &&
+      processed > 0 &&
+      list[0] !== processedList[0]);
+  if (restart) {
+    state.reset();
+    processed = 0;
+  }
+  if (list.length > processed) state.process(list.slice(processed) as never);
+  processed = list.length;
+  processedList = list;
+}
+
+watch(() => props.commands, sync, { immediate: true, deep: false });
+// catalogs are compared by content, so an inline array does not restart the cards
+const catalogKey = (list: HostCatalog[] | undefined) =>
+  (list ?? [])
+    .map((entry) =>
+      typeof (entry as { id?: unknown }).id === 'string' &&
+      'components' in entry
+        ? `catalog:${(entry as { id: string }).id}`
+        : JSON.stringify(entry),
+    )
+    .join('|');
+
+watch(
+  () => catalogKey(props.catalogs),
+  () => {
+    state.reset();
+    processed = 0;
+    sync(props.commands);
   },
-  { immediate: true },
 );
+
+onBeforeUnmount(() => state.dispose());
 
 provide(
   boxContextKey,
   computed(() => ({
+    state,
     components: rawComponents.value,
-    commandQueue: props.commands || [],
-    onAction: props.onAction,
-    catalogMap: catalogMap.value,
-    surfaceCatalogMap: surfaceCatalogMap.value,
-  })) as any,
+    disabled: !!props.disabled,
+    markdown: props.markdown,
+  })),
 );
 </script>
 

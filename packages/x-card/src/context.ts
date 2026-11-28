@@ -1,15 +1,31 @@
-import type { InjectionKey } from 'vue';
-import type { Catalog } from './catalog';
-import type { ActionPayload, BoxProps } from './types/box';
-import type { XAgentCommand_v0_8 } from './types/command_v0.8';
-import type { A2UICommand_v0_9 } from './types/command_v0.9';
+import type { ComponentNode, SurfaceModel } from '@a2ui/web_core';
+import type { Component, ComputedRef, InjectionKey, VNode } from 'vue';
+import type { BoxState } from './box-state';
+import type { MarkdownRenderer } from './types/box';
 
 export interface BoxContextValue {
-  components: BoxProps['components'];
-  commandQueue: (A2UICommand_v0_9 | XAgentCommand_v0_8)[];
-  onAction?: (payload: ActionPayload) => void;
-  catalogMap: Map<string, Catalog>;
-  surfaceCatalogMap: Map<string, string>;
+  state: BoxState;
+  components: Record<string, Component>;
+  disabled: boolean;
+  markdown?: MarkdownRenderer;
 }
 
-export const boxContextKey: InjectionKey<BoxContextValue> = Symbol('XCardBox');
+export const boxContextKey: InjectionKey<ComputedRef<BoxContextValue>> =
+  Symbol('XCardBox');
+
+/** A child reference in a component's props: a node id, or an id with the data path of a template item. */
+export type ChildRef = string | { id: string; basePath: string };
+
+export interface NodeContextValue {
+  node: ComponentNode;
+  surface: SurfaceModel | undefined;
+  /** Renders a child the node's props refer to. */
+  buildChild: (ref: ChildRef | undefined | null) => VNode | null;
+  /** The Box is read-only. */
+  disabled: ComputedRef<boolean>;
+  /** The Box's Markdown renderer, if any. */
+  markdown: ComputedRef<MarkdownRenderer | undefined>;
+}
+
+export const nodeContextKey: InjectionKey<NodeContextValue> =
+  Symbol('XCardNode');

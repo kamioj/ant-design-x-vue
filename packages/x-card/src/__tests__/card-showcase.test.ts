@@ -22,7 +22,12 @@ const Count = defineComponent({
   name: 'Count',
   props: { cart: { type: Array, default: () => [] } },
   setup(props) {
-    return () => h('span', { class: 'cart-count' }, String((props.cart as unknown[]).length));
+    return () =>
+      h(
+        'span',
+        { class: 'cart-count' },
+        String((props.cart as unknown[]).length),
+      );
   },
 });
 
@@ -39,7 +44,10 @@ const Add = defineComponent({
         {
           class: 'add-btn',
           type: 'button',
-          onClick: () => props.onAction?.(props.action?.event?.name || 'add', { product: { id: 1 } }),
+          onClick: () =>
+            props.onAction?.(props.action?.event?.name || 'add', {
+              product: { id: 1 },
+            }),
         },
         'add',
       );
@@ -56,10 +64,17 @@ describe('x-card showcase leftovers', () => {
     registerCatalog({
       $id: 'local://shop',
       catalogId: 'local://shop',
-      components: { Wrap: { type: 'object' }, Count: { type: 'object' }, Add: { type: 'object' } },
+      components: {
+        Wrap: { type: 'object' },
+        Count: { type: 'object' },
+        Add: { type: 'object' },
+      },
     });
     const commands = ref<any[]>([
-      { version: 'v0.9', createSurface: { surfaceId: 'shop', catalogId: 'local://shop' } },
+      {
+        version: 'v0.9',
+        createSurface: { surfaceId: 'shop', catalogId: 'local://shop' },
+      },
       {
         version: 'v0.9',
         updateComponents: {
@@ -69,13 +84,16 @@ describe('x-card showcase leftovers', () => {
             {
               id: 'add',
               component: 'Add',
-              action: { event: { name: 'add', context: { product: {} } } },
+              action: { event: { name: 'add' } },
             },
             { id: 'count', component: 'Count', cart: { path: '/cart' } },
           ],
         },
       },
-      { version: 'v0.9', updateDataModel: { surfaceId: 'shop', path: '/', value: { cart: [] } } },
+      {
+        version: 'v0.9',
+        updateDataModel: { surfaceId: 'shop', path: '/', value: { cart: [] } },
+      },
     ]);
     const wrapper = mount(XCard.Box, {
       props: {
@@ -115,29 +133,48 @@ describe('x-card showcase leftovers', () => {
       components: { Text: { type: 'object' } },
     });
     const commands = ref<any[]>([
-      { version: 'v0.9', createSurface: { surfaceId: 'left', catalogId: 'local://pair' } },
-      { version: 'v0.9', createSurface: { surfaceId: 'right', catalogId: 'local://pair' } },
+      {
+        version: 'v0.9',
+        createSurface: { surfaceId: 'left', catalogId: 'local://pair' },
+      },
+      {
+        version: 'v0.9',
+        createSurface: { surfaceId: 'right', catalogId: 'local://pair' },
+      },
       {
         version: 'v0.9',
         updateComponents: {
           surfaceId: 'left',
-          components: [{ id: 'root', component: 'Text', text: { path: '/title' } }],
+          components: [
+            { id: 'root', component: 'Text', text: { path: '/title' } },
+          ],
         },
       },
       {
         version: 'v0.9',
         updateComponents: {
           surfaceId: 'right',
-          components: [{ id: 'root', component: 'Text', text: { path: '/title' } }],
+          components: [
+            { id: 'root', component: 'Text', text: { path: '/title' } },
+          ],
         },
       },
-      { version: 'v0.9', updateDataModel: { surfaceId: 'left', path: '/title', value: 'L' } },
-      { version: 'v0.9', updateDataModel: { surfaceId: 'right', path: '/title', value: 'R' } },
+      {
+        version: 'v0.9',
+        updateDataModel: { surfaceId: 'left', path: '/title', value: 'L' },
+      },
+      {
+        version: 'v0.9',
+        updateDataModel: { surfaceId: 'right', path: '/title', value: 'R' },
+      },
     ]);
     const wrapper = mount(XCard.Box, {
       props: { commands: commands.value, components: { Text } },
       slots: {
-        default: () => [h(XCard.Card, { id: 'left' }), h(XCard.Card, { id: 'right' })],
+        default: () => [
+          h(XCard.Card, { id: 'left' }),
+          h(XCard.Card, { id: 'right' }),
+        ],
       },
     });
     await flush();
@@ -147,7 +184,10 @@ describe('x-card showcase leftovers', () => {
     expect(texts[1].text()).toBe('R');
     commands.value = [
       ...commands.value,
-      { version: 'v0.9', updateDataModel: { surfaceId: 'left', path: '/title', value: 'L2' } },
+      {
+        version: 'v0.9',
+        updateDataModel: { surfaceId: 'left', path: '/title', value: 'L2' },
+      },
     ];
     await wrapper.setProps({ commands: commands.value });
     await flush();
@@ -165,7 +205,10 @@ describe('x-card showcase leftovers', () => {
       components: { Text: { type: 'object' } },
     });
     const commands = ref<any[]>([
-      { version: 'v0.9', createSurface: { surfaceId: 'gone', catalogId: 'local://del' } },
+      {
+        version: 'v0.9',
+        createSurface: { surfaceId: 'gone', catalogId: 'local://del' },
+      },
       {
         version: 'v0.9',
         updateComponents: {
@@ -198,7 +241,10 @@ describe('x-card showcase leftovers', () => {
       components: { Wrap: { type: 'object' }, Text: { type: 'object' } },
     });
     const commands = ref<any[]>([
-      { version: 'v0.9', createSurface: { surfaceId: 'prog', catalogId: 'local://prog' } },
+      {
+        version: 'v0.9',
+        createSurface: { surfaceId: 'prog', catalogId: 'local://prog' },
+      },
       {
         version: 'v0.9',
         updateComponents: {
@@ -232,7 +278,10 @@ describe('x-card showcase leftovers', () => {
     ];
     await wrapper.setProps({ commands: commands.value });
     await flush();
-    expect(wrapper.findAll('.x-card-text').map((n) => n.text())).toEqual(['one', 'two']);
+    expect(wrapper.findAll('.x-card-text').map((n) => n.text())).toEqual([
+      'one',
+      'two',
+    ]);
     wrapper.unmount();
     clearCatalogCache();
   });
